@@ -11,7 +11,7 @@ public class Account{
         _transactions = transactions;
     }
 
-    public void NewTransaction(string type){
+    public Transaction NewTransaction(string type){
         Console.Write("What is the name of the Transaction? ");
         string name = Console.ReadLine();
         Console.Write("What is the name of the Category ");
@@ -33,7 +33,12 @@ public class Account{
         else if (type == "Repeat"){
             transaction = new RepeatExpense(name,category,amount,frequency);
         }
+        else{
+            Console.WriteLine("Invalid Transaction");
+            return null;
+        }
         _transactions.Add(transaction);
+        return transaction;
     }
 
     public double CalculateBalance(){

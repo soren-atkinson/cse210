@@ -19,4 +19,8 @@ public abstract class Transaction{
     }
 
     public abstract double CalculateImpact();
+    
+    public string GetCategory(){
+        return _category;
+    }
 }
