@@ -4,9 +4,7 @@ using System.Collections.Generic;
 public class Account{
     List<Transaction> _transactions = new List<Transaction>();
 
-    public Account(){
-
-    }
+    public Account(){}
     public Account(List<Transaction> transactions){
         _transactions = transactions;
     }

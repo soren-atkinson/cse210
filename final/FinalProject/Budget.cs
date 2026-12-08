@@ -14,12 +14,7 @@ public class Budget{
 
     public void AddExpense(Transaction transaction){
         if (transaction.GetCategory() == _category){
-            _amountSpent += transaction.CalculateImpact();
-        }
-    }
-    public void AddIncome(Transaction transaction){
-        if (transaction.GetCategory() == _category){
-            _limit += transaction.CalculateImpact();
+            _amountSpent -= transaction.CalculateImpact();
         }
     }
     public double GetRemainingAmount(){
@@ -33,6 +28,12 @@ public class Budget{
     }
     public string GetCategory(){
         return _category;
+    }
+    public double GetLimit(){
+    return _limit;
+    }
+    public double GetAmountSpent(){
+        return _amountSpent;
     }
 
 }

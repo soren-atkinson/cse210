@@ -1,11 +1,12 @@
 using System;
 using System.Collections.Generic;
-using System.Transactions;
+using System.IO;
+using System.Globalization;
 
 public class BudgetManager{
-    Account _account;
+    Account _account = new Account();
     List<Budget> _budgets = new List<Budget>();
-    Report _report;
+    Report _report = new Report();
 
     public BudgetManager(){
 
@@ -19,9 +20,6 @@ public class BudgetManager{
     }
     public void AddIncome(){
         Transaction transaction = _account.NewTransaction("Income");
-        foreach(Budget budget in _budgets){
-            budget.AddIncome(transaction);
-        }
     }
     public void AddExpense(){
         Transaction transaction = _account.NewTransaction("Expense");
@@ -87,12 +85,79 @@ public class BudgetManager{
         }
     }
     public void ViewReport(){
-        
+        _report.GenerateSummary(_account);
+        _report.GenerateCategorySpending(_account);
+        _report.GenerateReport(_account,_budgets);
     }
-    public void SaveToFile(){
-        
-    }
-    public void OverrideFromFile(){
+    public void SaveToFile(string name){
+        using(StreamWriter outputFile = new StreamWriter(name)){
 
+            // Save Budgets
+            foreach(Budget budget in _budgets){
+                outputFile.WriteLine($"BUDGET|{budget.GetCategory()}|{budget.GetLimit()}|{budget.GetAmountSpent()}");
+            }
+
+            // Save Transactions
+            foreach(Transaction transaction in _account.GetTransactions()){
+
+                string date = transaction.GetDate().ToString("O");
+
+                if(transaction is RepeatExpense repeat){
+                    outputFile.WriteLine($"REPEAT|{transaction.GetName()}|{transaction.GetCategory()}|{transaction.GetAmount().ToString(CultureInfo.InvariantCulture)}|{date}|{repeat.GetFrequency()}");
+                }
+                else if(transaction is Income){
+                    outputFile.WriteLine($"INCOME|{transaction.GetName()}|{transaction.GetCategory()}|{transaction.GetAmount().ToString(CultureInfo.InvariantCulture)}|{date}");
+                }
+                else if(transaction is Expense){
+                    outputFile.WriteLine($"EXPENSE|{transaction.GetName()}|{transaction.GetCategory()}|{transaction.GetAmount().ToString(CultureInfo.InvariantCulture)}|{date}");
+                }
+            }
+        }
+        Console.WriteLine("File Saved!");
+    }
+    public void OverrideFromFile(string name){
+        List<Transaction> transactions = new List<Transaction>();
+
+        _budgets.Clear();
+
+        using(StreamReader inputFile = new StreamReader(name)){
+            string line;
+
+            while((line = inputFile.ReadLine()) != null){
+                string[] parts = line.Split('|');
+
+                if(parts[0] == "BUDGET"){
+                    string category = parts[1];
+                    double limit = double.Parse(parts[2], CultureInfo.InvariantCulture);
+                    double spent = double.Parse(parts[3], CultureInfo.InvariantCulture);
+
+                    Budget budget = new Budget(category, limit, spent);
+                    _budgets.Add(budget);
+                }
+                else{
+                    string type = parts[0];
+                    string transactionName = parts[1];
+                    string category = parts[2];
+                    double amount = double.Parse(parts[3], CultureInfo.InvariantCulture);
+                    DateTime date = DateTime.Parse(parts[4], null, DateTimeStyles.RoundtripKind);
+
+                    if(type == "INCOME"){
+                        transactions.Add(new Income(transactionName, category, amount, date));
+                    }
+                    else if(type == "EXPENSE"){
+                        transactions.Add(new Expense(transactionName, category, amount, date));
+                    }
+                    else if(type == "REPEAT"){
+                        int frequency = int.Parse(parts[5]);
+
+                        transactions.Add(new RepeatExpense(transactionName, category, amount, frequency, date));
+                    }
+                }
+            }
+        }
+
+        _account = new Account(transactions);
+
+        Console.WriteLine("File Loaded!");
     }
 }
