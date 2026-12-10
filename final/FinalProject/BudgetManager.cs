@@ -8,9 +8,7 @@ public class BudgetManager{
     List<Budget> _budgets = new List<Budget>();
     Report _report = new Report();
 
-    public BudgetManager(){
-
-    }
+    public BudgetManager(){}
 
     public void Run(){
         int choice = 0;
