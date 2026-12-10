@@ -13,10 +13,67 @@ public class BudgetManager{
     }
 
     public void Run(){
-
+        int choice = 0;
+        while(choice != 10){
+            choice = DisplayMenu();
+            Console.WriteLine("");
+            if(choice == 1){
+                AddIncome();
+            }
+            else if(choice == 2){
+                AddExpense();
+            }
+            else if(choice == 3){
+                AddRecuringExpense();
+            }
+            else if (choice == 4){
+                ViewTransactions();
+            }
+            else if (choice == 5){
+                ViewBalance();
+            }
+            else if (choice == 6){
+                ManageBudgets();
+            }
+            else if (choice == 7){
+                ViewReport();
+            }
+            else if (choice == 8){
+                Console.WriteLine("");
+                Console.Write("What is the name of the File? ");
+                string name = Console.ReadLine();
+                SaveToFile(name);
+            }
+            else if (choice == 9){
+                Console.WriteLine("");
+                Console.Write("What is the name of the File? ");
+                string name = Console.ReadLine();
+                OverrideFromFile(name);
+            }
+            else if (choice == 10){
+                break;
+            }
+            else{
+                Console.WriteLine("Error: Incorrect input.");
+            }
+        }
+        Console.WriteLine("Thank you for using Budget Manager");
     }
-    public void DisplayMenu(){
-        
+    public int DisplayMenu(){
+        Console.WriteLine("");
+        Console.WriteLine("Select one of the Following:");
+        Console.WriteLine("1. Add Income");
+        Console.WriteLine("2. Add Expense");
+        Console.WriteLine("3. Add Recuring Expense");
+        Console.WriteLine("4. View Transactions");
+        Console.WriteLine("5. View Balance");
+        Console.WriteLine("6. Manage Budget");
+        Console.WriteLine("7. View Report");
+        Console.WriteLine("8. Save to File");
+        Console.WriteLine("9. Load from File");
+        Console.WriteLine("10. Quit");
+        Console.Write("Input selection here: ");
+        return int.Parse(Console.ReadLine());
     }
     public void AddIncome(){
         Transaction transaction = _account.NewTransaction("Income");
@@ -39,19 +96,24 @@ public class BudgetManager{
         }
     }
     public void ViewBalance(){
+        Console.WriteLine("");
         Console.WriteLine($"Balance: ${_account.CalculateBalance()}");
     }
     public void ManageBudgets(){
+        Console.WriteLine("");
         Console.WriteLine("Would you like to:");
         Console.WriteLine("1.Create New Budget");
         Console.WriteLine("2.Delete Budget");
         Console.WriteLine("3.View Budgets");
         Console.Write("Please Input Here: ");
         int choice = int.Parse(Console.ReadLine());
+        Console.WriteLine("");
         if(choice == 1){
+            
             Console.Write("What is the Category of the Budget? ");
             string category = Console.ReadLine();
-            Console.Write("What is the limit of the Budget");
+            Console.WriteLine("");
+            Console.Write("What is the limit of the Budget? ");
             double limit = double.Parse(Console.ReadLine());
             Budget budget = new Budget(category,limit,0);
             _budgets.Add(budget);

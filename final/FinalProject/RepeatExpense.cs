@@ -13,7 +13,7 @@ public class RepeatExpense : Expense{
     }
 
     public override string GetString(){
-        return $"{_name}, {_category}: {_amount}: every {_frequency} days: {_date}";
+        return $"{_name}, {_category}: ${_amount}: every {_frequency} days: {_date}";
     }
     public int GetFrequency(){
     return _frequency;

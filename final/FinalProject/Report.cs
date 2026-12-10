@@ -9,6 +9,8 @@ public class Report{
     
     public void GenerateReport(Account account, List<Budget> budgets){
         List<Transaction> transactions = account.GetTransactions();
+        Console.WriteLine("");
+        Console.WriteLine("Budgets:");
         foreach(Budget budget in budgets){
             budget.DisplayBudget();
         }

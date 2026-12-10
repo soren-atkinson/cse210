@@ -21,7 +21,7 @@ public abstract class Transaction{
     }
 
     public virtual string GetString(){
-        return $"{_name}, {_category}: {_amount} : {_date}";
+        return $"{_name}, {_category}: ${_amount} : {_date}";
     }
 
     public abstract double CalculateImpact();
