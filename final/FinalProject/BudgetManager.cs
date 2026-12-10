@@ -22,7 +22,7 @@ public class BudgetManager{
                 AddExpense();
             }
             else if(choice == 3){
-                AddRecuringExpense();
+                AddRecurringExpense();
             }
             else if (choice == 4){
                 ViewTransactions();
@@ -82,7 +82,7 @@ public class BudgetManager{
             budget.AddExpense(transaction);
         }
     }
-    public void AddRecuringExpense(){
+    public void AddRecurringExpense(){
         Transaction transaction = _account.NewTransaction("Repeat");
         foreach(Budget budget in _budgets){
             budget.AddExpense(transaction);
